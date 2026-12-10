@@ -1,0 +1,32 @@
+services:
+  phpbb:
+    build:
+      context: ..
+      dockerfile: phpbb/Dockerfile
+    container_name: phpbb-app
+    ports:
+      - "8160:80"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=phpbb
+      - MYSQL_PASSWORD=phpbb_password
+      - MYSQL_DATABASE=phpbb
+    networks:
+      - phpbb-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: phpbb-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=phpbb
+      - MYSQL_USER=phpbb
+      - MYSQL_PASSWORD=phpbb_password
+    networks:
+      - phpbb-network
+
+networks:
+  phpbb-network:
+    driver: bridge

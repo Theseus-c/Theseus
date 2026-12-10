@@ -1,0 +1,41 @@
+services:
+  concretecms:
+    build:
+      context: ..
+      dockerfile: concretecms/Dockerfile
+#    image: fehrenbacher/concrete-cms:9.0.2
+    container_name: concretecms-app
+    ports:
+      - "8040:80"
+    environment:
+      - concretecms_DB_HOST=mysql
+      - concretecms_DB_PORT=3306
+      - concretecms_DB_NAME=concretecms
+      - concretecms_DB_USERNAME=concretecms
+      - concretecms_DB_PASSWORD=concretecms_password
+      - concretecms_ADMIN_EMAIL=admin@typo.com
+      - concretecms_ADMIN_USERNAME=admin
+      - concretecms_ADMIN_PASSWORD=#3S3cureP@ssw0rd
+      - concretecms_CONTEXT=Development
+    depends_on:
+      - mysql
+    networks:
+      - concretecms-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: concretecms-mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=concretecms
+      - MYSQL_USER=concretecms
+      - MYSQL_PASSWORD=concretecms_password
+    networks:
+      - concretecms-network
+
+networks:
+  concretecms-network:
+    driver: bridge

@@ -1,0 +1,32 @@
+services:
+  dolibarr:
+    build:
+      context: ..
+      dockerfile: dolibarr/Dockerfile
+    container_name: dolibarr-app
+    ports:
+      - "8180:80"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=dolibarr
+      - MYSQL_PASSWORD=dolibarr_password
+      - MYSQL_DATABASE=dolibarr
+    networks:
+      - dolibarr-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: dolibarr-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=dolibarr
+      - MYSQL_USER=dolibarr
+      - MYSQL_PASSWORD=dolibarr_password
+    networks:
+      - dolibarr-network
+
+networks:
+  dolibarr-network:
+    driver: bridge

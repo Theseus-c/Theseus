@@ -1,0 +1,8 @@
+services:
+  dokuwiki:
+    build:
+      context: ..
+      dockerfile: dokuwiki/Dockerfile
+    container_name: dokuwiki-app
+    ports:
+      - "8110:8080"

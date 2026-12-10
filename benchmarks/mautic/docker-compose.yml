@@ -1,0 +1,32 @@
+services:
+  mautic:
+    build:
+      context: ..
+      dockerfile: mautic/Dockerfile
+    container_name: mautic-app
+    ports:
+      - "8060:80"
+    depends_on:
+      - mysql
+    environment:
+      - MAUTIC_DB_HOST=mysql
+      - MAUTIC_DB_USER=mautic
+      - MAUTIC_DB_PASSWORD=mautic_password
+      - MAUTIC_DB_DATABASE=mautic
+    networks:
+      - mautic-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: mautic-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=mautic
+      - MYSQL_USER=mautic
+      - MYSQL_PASSWORD=mautic_password
+    networks:
+      - mautic-network
+
+networks:
+  mautic-network:
+    driver: bridge

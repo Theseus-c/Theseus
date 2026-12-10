@@ -1,0 +1,28 @@
+services:
+  itop:
+    build:
+      context: ..
+      dockerfile: itop/Dockerfile
+#    image: vbkunin/itop:3.0.0
+    container_name: itop-app
+    ports:
+      - "8090:80"
+    depends_on:
+      - mysql
+    networks:
+      - itop-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: itop-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=itop
+      - MYSQL_USER=itop
+      - MYSQL_PASSWORD=itop_password
+    networks:
+      - itop-network
+
+networks:
+  itop-network:
+    driver: bridge

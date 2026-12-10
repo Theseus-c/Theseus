@@ -1,0 +1,66 @@
+services:
+  opencart:
+    build:
+      context: ..
+      dockerfile: opencart/Dockerfile
+    container_name: opencart-app
+    ports:
+      - "8150:80"
+    depends_on:
+      - mysql
+    command: >
+      bash -c "if [ ! -f /var/www/html/install.lock ]; then
+                 wait-for-it mysql:3306 -t 60 &&
+                 cp config-dist.php config.php
+                 cp admin/config-dist.php admin/config.php
+                 php /var/www/html/install/cli_install.php install --username admin --password admin --email email@example.com --http_server http://localhost:8150/ --db_driver mysqli --db_hostname mysql --db_username opencart --db_password opencart_password --db_database opencart --db_port 3306 --db_prefix oc_;
+                 touch /var/www/html/install.lock;
+               fi &&
+               apache2-foreground"
+    networks:
+      - opencart-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: opencart-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=opencart
+      - MYSQL_USER=opencart
+      - MYSQL_PASSWORD=opencart_password
+    networks:
+      - opencart-network
+
+  adminer:
+    image: adminer:latest
+    environment:
+      ADMINER_DEFAULT_SERVER: mysql
+    depends_on:
+      - mysql
+    ports:
+      - "8200:8080"
+    networks:
+      - opencart-network
+
+  redis:
+    image: redis:latest
+    networks:
+      - opencart-network
+
+  memcached:
+    image: memcached:latest
+    networks:
+      - opencart-network
+
+  postgres:
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=opencart
+      - POSTGRES_DB=opencart
+    networks:
+      - opencart-network
+
+networks:
+  opencart-network:
+    driver: bridge

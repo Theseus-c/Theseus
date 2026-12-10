@@ -1,0 +1,32 @@
+services:
+  collabtive:
+    build:
+      context: ..
+      dockerfile: collabtive/Dockerfile
+    container_name: collabtive-app
+    ports:
+      - "8140:80"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=collabtive
+      - MYSQL_PASSWORD=collabtive_password
+      - MYSQL_DATABASE=collabtive
+    networks:
+      - collabtive-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: collabtive-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=collabtive
+      - MYSQL_USER=collabtive
+      - MYSQL_PASSWORD=collabtive_password
+    networks:
+      - collabtive-network
+
+networks:
+  collabtive-network:
+    driver: bridge

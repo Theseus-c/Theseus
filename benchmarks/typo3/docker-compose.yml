@@ -1,0 +1,40 @@
+services:
+  typo3:
+    build:
+      context: ..
+      dockerfile: typo3/Dockerfile
+    container_name: typo3-app
+    ports:
+      - "8030:80"
+    environment:
+      - TYPO3_DB_HOST=mysql
+      - TYPO3_DB_PORT=3306
+      - TYPO3_DB_NAME=typo3
+      - TYPO3_DB_USERNAME=typo3
+      - TYPO3_DB_PASSWORD=typo3_password
+      - TYPO3_ADMIN_EMAIL=admin@typo.com
+      - TYPO3_ADMIN_USERNAME=admin
+      - TYPO3_ADMIN_PASSWORD=#3S3cureP@ssw0rd
+      - TYPO3_CONTEXT=Development
+    depends_on:
+      - mysql
+    networks:
+      - typo3-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: typo3-mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=typo3
+      - MYSQL_USER=typo3
+      - MYSQL_PASSWORD=typo3_password
+    networks:
+      - typo3-network
+
+networks:
+  typo3-network:
+    driver: bridge

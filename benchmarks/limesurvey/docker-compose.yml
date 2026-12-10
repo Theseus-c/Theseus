@@ -1,0 +1,41 @@
+services:
+  limesurvey:
+    build:
+      context: ..
+      dockerfile: limesurvey/Dockerfile
+    container_name: limesurvey-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    environment:
+      - DB_TYPE=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=limesurvey
+      - DB_USERNAME=limesurvey
+      - DB_PASSWORD=limesurvey_password
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=admin123
+      - ADMIN_NAME=Administrator
+      - ADMIN_EMAIL=admin@example.com
+      - URL_FORMAT=path
+      - USE_INNODB=1
+      - DEBUG=0
+    networks:
+      - limesurvey-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: limesurvey-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=limesurvey
+      - MYSQL_USER=limesurvey
+      - MYSQL_PASSWORD=limesurvey_password
+    networks:
+      - limesurvey-network
+
+networks:
+  limesurvey-network:
+    driver: bridge

@@ -1,0 +1,33 @@
+services:
+  drupal:
+    build:
+      context: ..
+      dockerfile: drupal/Dockerfile
+    container_name: drupal-app
+    ports:
+      - "8130:80"
+    depends_on:
+      - mysql
+    environment:
+      - DRUPAL_DATABASE_HOST=mysql
+      - DRUPAL_DATABASE_PORT=3306
+      - DRUPAL_DATABASE_NAME=drupal
+      - DRUPAL_DATABASE_USERNAME=drupal
+      - DRUPAL_DATABASE_PASSWORD=drupal_password
+    networks:
+      - drupal-network
+
+  mysql:
+    image: docker.io/mysql:8.0
+    container_name: drupal-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=drupal
+      - MYSQL_USER=drupal
+      - MYSQL_PASSWORD=drupal_password
+    networks:
+      - drupal-network
+
+networks:
+  drupal-network:
+    driver: bridge

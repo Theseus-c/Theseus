@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+env/
+venv/
+.venv/
+
+# Runtime logs, outputs & flags
+logs/
+results/*
+!results/.gitkeep
+form_files/dynamic/*
+!form_files/dynamic/.gitkeep
+run.flag
+queue.txt
+
+# OS & IDE files
+.DS_Store
+.idea/
+.vscode/
+*.swp

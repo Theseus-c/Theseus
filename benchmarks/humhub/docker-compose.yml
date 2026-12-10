@@ -1,0 +1,66 @@
+services:
+  humhub:
+    build:
+      context: ..
+      dockerfile: humhub/Dockerfile
+    container_name: humhub-app
+    ports:
+      - "8120:80"
+    depends_on:
+      - mysql
+    environment:
+      HUMHUB_DB_USER: 'humhub'
+      HUMHUB_DB_PASSWORD: 'humhub_password'
+      HUMHUB_DB_HOST: 'mysql'
+      HUMHUB_DB_NAME: 'humhub'
+      HUMHUB_AUTO_INSTALL: 1
+      HUMHUB_DEBUG: 1
+      HUMHUB_PROTO: 'http'
+      HUMHUB_HOST: 'localhost:8120'
+      HUMHUB_MAILER_SYSTEM_EMAIL_ADDRESS: 'noreply@example.com'
+      HUMHUB_MAILER_SYSTEM_EMAIL_NAME: 'HumHub'
+      HUMHUB_MAILER_TRANSPORT_TYPE: 'smtp'
+      HUMHUB_MAILER_HOSTNAME: 'mailer'
+      HUMHUB_MAILER_PORT: 1025
+      HUMHUB_MAILER_ALLOW_SELF_SIGNED_CERTS: 0
+      HUMHUB_CACHE_EXPIRE_TIME: 3600
+      HUMHUB_CACHE_CLASS: yii\redis\Cache
+      HUMHUB_QUEUE_CLASS: humhub\modules\queue\driver\Redis
+      HUMHUB_REDIS_HOSTNAME: redis
+      HUMHUB_REDIS_PORT: 6379
+      HUMHUB_REDIS_PASSWORD: redis_password
+    networks:
+      - humhub-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: humhub-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=humhub
+      - MYSQL_USER=humhub
+      - MYSQL_PASSWORD=humhub_password
+    networks:
+      - humhub-network
+
+  mailer:
+    image: sj26/mailcatcher:latest
+    expose:
+      - '1025'
+    ports:
+      - "1080:1080"
+    networks:
+      - humhub-network
+
+  redis:
+    image: redis:5.0-alpine
+    expose:
+      - '6379'
+    environment:
+      - REDIS_PASSWORD=redis_password
+    networks:
+      - humhub-network
+
+networks:
+  humhub-network:
+    driver: bridge

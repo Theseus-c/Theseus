@@ -1,0 +1,32 @@
+services:
+  oscommerce:
+    build:
+      context: ..
+      dockerfile: oscommerce/Dockerfile
+    container_name: oscommerce-app
+    ports:
+      - "8050:80"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=oscommerce
+      - MYSQL_PASSWORD=oscommerce_password
+      - MYSQL_DATABASE=oscommerce
+    networks:
+      - oscommerce-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: oscommerce-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=oscommerce
+      - MYSQL_USER=oscommerce
+      - MYSQL_PASSWORD=oscommerce_password
+    networks:
+      - oscommerce-network
+
+networks:
+  oscommerce-network:
+    driver: bridge

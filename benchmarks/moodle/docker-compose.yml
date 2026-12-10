@@ -1,0 +1,32 @@
+services:
+  moodle:
+    build:
+      context: ..
+      dockerfile: moodle/Dockerfile
+    container_name: moodle-app
+    ports:
+      - "8070:80"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=moodle
+      - MYSQL_PASSWORD=moodle_password
+      - MYSQL_DATABASE=moodle
+    networks:
+      - moodle-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: moodle-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=moodle
+      - MYSQL_USER=moodle
+      - MYSQL_PASSWORD=moodle_password
+    networks:
+      - moodle-network
+
+networks:
+  moodle-network:
+    driver: bridge

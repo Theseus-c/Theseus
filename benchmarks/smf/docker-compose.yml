@@ -1,0 +1,32 @@
+services:
+  smf:
+    build:
+      context: ..
+      dockerfile: smf/Dockerfile
+    container_name: smf-app
+    ports:
+      - "8170:80"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=smf
+      - MYSQL_PASSWORD=smf_password
+      - MYSQL_DATABASE=smf
+    networks:
+      - smf-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: smf-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=smf
+      - MYSQL_USER=smf
+      - MYSQL_PASSWORD=smf_password
+    networks:
+      - smf-network
+
+networks:
+  smf-network:
+    driver: bridge

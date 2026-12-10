@@ -1,0 +1,32 @@
+services:
+  wordpress:
+    build:
+      context: ..
+      dockerfile: wordpress/Dockerfile
+    container_name: wordpress-app
+    ports:
+      - "8190:80"
+    depends_on:
+      - mysql
+    environment:
+      - "WORDPRESS_DB_HOST=mysql"
+      - "WORDPRESS_DB_NAME=wordpress"
+      - "WORDPRESS_DB_USER=wordpress"
+      - "WORDPRESS_DB_PASSWORD=wordpress_password"
+    networks:
+      - wordpress-network
+
+  mysql:
+    image: docker.io/mysql:8.0
+    container_name: wordpress-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=wordpress
+      - MYSQL_USER=wordpress
+      - MYSQL_PASSWORD=wordpress_password
+    networks:
+      - wordpress-network
+
+networks:
+  wordpress-network:
+    driver: bridge

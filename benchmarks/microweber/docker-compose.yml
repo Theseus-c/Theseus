@@ -1,0 +1,27 @@
+services:
+  microweber:
+    build:
+      context: ..
+      dockerfile: microweber/Dockerfile
+    container_name: microweber-app
+    ports:
+      - "8020:80"
+    depends_on:
+      - mysql
+    networks:
+      - microweber-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: microweber-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=microweber
+      - MYSQL_USER=microweber
+      - MYSQL_PASSWORD=microweber_password
+    networks:
+      - microweber-network
+
+networks:
+  microweber-network:
+    driver: bridge

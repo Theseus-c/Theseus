@@ -1,0 +1,33 @@
+services:
+  kanboard:
+    build:
+      context: ..
+      dockerfile: kanboard/Dockerfile
+    container_name: kanboard-app
+    ports:
+      - "8100:80"
+      - "8443:443"
+    environment:
+      DATABASE_URL: mysql://kanboard:kanboard_password@mysql/kanboard
+    depends_on:
+      - mysql
+    networks:
+      - kanboard-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: kanboard-mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=kanboard
+      - MYSQL_USER=kanboard
+      - MYSQL_PASSWORD=kanboard_password
+    networks:
+      - kanboard-network
+
+networks:
+  kanboard-network:
+    driver: bridge

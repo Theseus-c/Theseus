@@ -1,0 +1,35 @@
+services:
+  leantime:
+    build:
+      context: ..
+      dockerfile: leantime/Dockerfile
+    container_name: leantime-app
+    ports:
+      - "8000:80"
+    environment:
+      - LEAN_APP_URL=http://localhost:8000
+      - LEAN_APP_DIR=/var/www/html
+      - LEAN_DB_HOST=mysql
+      - LEAN_DB_USER=leantime
+      - LEAN_DB_PASSWORD=leantime_password
+      - LEAN_DB_DATABASE=leantime
+      - LEAN_DB_PORT=3306
+    depends_on:
+      - mysql
+    networks:
+      - leantime-network
+
+  mysql:
+    image: mysql/mysql-server:5.7
+    container_name: leantime-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=leantime
+      - MYSQL_USER=leantime
+      - MYSQL_PASSWORD=leantime_password
+    networks:
+      - leantime-network
+
+networks:
+  leantime-network:
+    driver: bridge
